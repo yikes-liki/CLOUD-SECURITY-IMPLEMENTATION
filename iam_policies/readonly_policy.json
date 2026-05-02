@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket",
+        "ec2:Describe*",
+        "cloudwatch:Get*",
+        "logs:Describe*",
+        "logs:Get*",
+        "kms:Describe*",
+        "kms:List*",
+        "kms:Get*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Effect": "Deny",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::secure-bucket-sensitive/*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:PrincipalTag/Department": "Security"
+        }
+      }
+    }
+  ]
+}

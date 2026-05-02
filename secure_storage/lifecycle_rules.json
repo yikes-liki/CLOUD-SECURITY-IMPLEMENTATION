@@ -1,0 +1,42 @@
+{
+  "Rules": [
+    {
+      "Id": "ArchiveOldData",
+      "Status": "Enabled",
+      "Prefix": "archive/",
+      "Transitions": [
+        {
+          "Days": 30,
+          "StorageClass": "STANDARD_IA"
+        },
+        {
+          "Days": 90,
+          "StorageClass": "GLACIER"
+        }
+      ],
+      "Expiration": {
+        "Days": 365,
+        "ExpiredObjectDeleteMarker": true
+      }
+    },
+    {
+      "Id": "DeleteTemporaryFiles",
+      "Status": "Enabled",
+      "Prefix": "temp/",
+      "Expiration": {
+        "Days": 7
+      }
+    },
+    {
+      "Id": "SecureLogRetention",
+      "Status": "Enabled",
+      "Prefix": "logs/",
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 90
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    }
+  ]
+}
